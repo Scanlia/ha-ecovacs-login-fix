@@ -1,15 +1,19 @@
 """Support for Ecovacs Ecovacs Vacuums."""
 
 from collections.abc import Mapping
+from datetime import datetime
 import logging
 from typing import TYPE_CHECKING, Any, override
 
 from deebot_client.capabilities import Capabilities, DeviceType
+from deebot_client.commands.json.charge_state import GetChargeState
+from deebot_client.commands.json.work_state import GetWorkState
 from deebot_client.device import Device
 from deebot_client.events import (
     CachedMapInfoEvent,
     CleanCountEvent,
     FanSpeedEvent,
+    PositionsEvent,
     RoomsEvent,
     StateEvent,
 )
@@ -24,20 +28,32 @@ from homeassistant.components.vacuum import (
     VacuumActivity,
     VacuumEntityFeature,
 )
-from homeassistant.core import HomeAssistant, callback
+from homeassistant.core import CALLBACK_TYPE, HomeAssistant, callback
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
+from homeassistant.helpers.event import async_call_later
 from homeassistant.util import slugify
 
-from .const import DOMAIN
+from .const import AT_DOCK_DISTANCE, DOMAIN
 from .controller import EcovacsConfigEntry
 from .entity import EcovacsEntity, EcovacsLegacyEntity
-from .util import get_name_key
+from .util import PositionTracker, get_name_key
 
 _LOGGER = logging.getLogger(__name__)
 _SEGMENTS_SEPARATOR = "_"
 
 ATTR_ERROR = "error"
+
+# A device standing still for this long (seconds) away from its dock may be idle
+STANDSTILL_TIME = 60
+
+
+def _response_data(response: dict[str, Any]) -> dict[str, Any]:
+    """Return the data of a raw command response, empty if there is none."""
+    data: Any = response
+    for key in ("resp", "body", "data"):
+        data = data.get(key) if isinstance(data, dict) else None
+    return data if isinstance(data, dict) else {}
 
 
 async def async_setup_entry(
@@ -239,6 +255,8 @@ class EcovacsVacuum(
         self._room_event: RoomsEvent | None = None
         self._maps: dict[str, Map] = {}
         self._clean_count = 1
+        self._tracker = PositionTracker()
+        self._cancel_standstill: CALLBACK_TYPE | None = None
 
         if fan_speed := self._capability.fan_speed:
             self._attr_supported_features |= VacuumEntityFeature.FAN_SPEED
@@ -289,6 +307,65 @@ class EcovacsVacuum(
                 self._check_segments_changed()
 
             self._subscribe(map_caps.cached_info.event, on_map_info)
+
+            if any(isinstance(cmd, GetWorkState) for cmd in self._capability.state.get):
+
+                async def on_position(event: PositionsEvent) -> None:
+                    self._tracker.update(event)
+                    self._start_standstill()
+
+                self._subscribe(map_caps.position.event, on_position)
+
+    @override
+    async def async_will_remove_from_hass(self) -> None:
+        """Stop the timer."""
+        await super().async_will_remove_from_hass()
+        self._stop_standstill()
+
+    @callback
+    def _stop_standstill(self) -> None:
+        """Stop waiting for a standstill."""
+        if self._cancel_standstill:
+            self._cancel_standstill()
+            self._cancel_standstill = None
+
+    @callback
+    def _start_standstill(self) -> None:
+        """Wait for a standstill away from the dock."""
+        self._stop_standstill()
+        if (distance := self._tracker.distance) and distance > AT_DOCK_DISTANCE:
+            self._cancel_standstill = async_call_later(
+                self.hass, STANDSTILL_TIME, self._async_check_idle
+            )
+
+    async def _async_check_idle(self, _: datetime) -> None:
+        """Find out if the device is idle.
+
+        Devices that report a work state send "idle" both when they are docked and
+        when they stand around, so the library publishes no state for it. Together
+        with the charge state, which the library also only publishes when charging,
+        the answer is clear.
+        """
+        self._cancel_standstill = None
+        before = self._attr_activity
+        if before not in (None, VacuumActivity.CLEANING, VacuumActivity.RETURNING):
+            return
+
+        work = _response_data(await self._device.execute_command(GetWorkState()))
+        charge = _response_data(await self._device.execute_command(GetChargeState()))
+        if self._attr_activity != before or self._cancel_standstill:
+            return  # it did something in the meantime
+
+        if (
+            work.get("robotState", {}).get("state") == "idle"
+            and work.get("stationState", {}).get("state") == "idle"
+            and work.get("paused") != 1
+            and charge.get("isCharging") == 0
+        ):
+            # Through the library, so that it notices the next change
+            self._device.events.notify(StateEvent(State.IDLE))
+        elif before is not None:
+            self._start_standstill()
 
     @property
     @override

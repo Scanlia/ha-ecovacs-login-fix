@@ -51,6 +51,9 @@
     },
     "entity": {
         "binary_sensor": {
+            "dock_unreachable": {
+                "name": "Dock unreachable"
+            },
             "water_mop_attached": {
                 "name": "Mop attached"
             }
@@ -306,6 +309,33 @@
             },
             "network_ssid": {
                 "name": "Wi-Fi SSID"
+            },
+            "position": {
+                "name": "Position",
+                "state": {
+                    "at_dock": "At dock",
+                    "away": "Away"
+                },
+                "state_attributes": {
+                    "dock_heading": {
+                        "name": "Dock heading"
+                    },
+                    "dock_x": {
+                        "name": "Dock X"
+                    },
+                    "dock_y": {
+                        "name": "Dock Y"
+                    },
+                    "heading": {
+                        "name": "Heading"
+                    },
+                    "x": {
+                        "name": "X"
+                    },
+                    "y": {
+                        "name": "Y"
+                    }
+                }
             },
             "station_state": {
                 "name": "Station state",

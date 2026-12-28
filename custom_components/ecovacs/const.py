@@ -54,6 +54,10 @@ LEGACY_SUPPORTED_LIFESPANS = (
 )
 
 
+# Closer than this (mm) a device counts as being at its dock
+AT_DOCK_DISTANCE = 500
+
+
 class InstanceMode(StrEnum):
     """Instance mode."""
 

@@ -2,9 +2,13 @@
 
 from collections.abc import Mapping
 from enum import Enum
+from math import hypot
 import random
 import string
 from typing import TYPE_CHECKING, Any, cast
+
+from deebot_client.events import Position, PositionsEvent
+from deebot_client.rs.map import PositionType
 
 from homeassistant.const import CONF_DEVICE_ID
 from homeassistant.core import HomeAssistant, callback
@@ -46,6 +50,34 @@ def get_supported_entities(
         for description in descriptions
         if (capability := description.capability_fn(device.capabilities))
     ]
+
+
+class PositionTracker:
+    """Last known position of a device and of its dock, in millimetres.
+
+    An event may hold only one of the two, for example while the other is invalid.
+    """
+
+    def __init__(self) -> None:
+        """Initialize the tracker."""
+        self.device: Position | None = None
+        self.dock: Position | None = None
+
+    @callback
+    def update(self, event: PositionsEvent) -> None:
+        """Take over the positions of an event."""
+        for position in event.positions:
+            if position.type == PositionType.DEEBOT:
+                self.device = position
+            elif position.type == PositionType.CHARGER:
+                self.dock = position
+
+    @property
+    def distance(self) -> float | None:
+        """Return the distance between device and dock in a straight line."""
+        if self.device is None or self.dock is None:
+            return None
+        return hypot(self.device.x - self.dock.x, self.device.y - self.dock.y)
 
 
 @callback

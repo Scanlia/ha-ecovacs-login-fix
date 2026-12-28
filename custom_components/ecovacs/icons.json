@@ -1,6 +1,9 @@
 {
   "entity": {
     "binary_sensor": {
+      "dock_unreachable": {
+        "default": "mdi:map-marker-off"
+      },
       "water_mop_attached": {
         "default": "mdi:water-off",
         "state": {
@@ -214,6 +217,9 @@
       },
       "network_ssid": {
         "default": "mdi:wifi"
+      },
+      "position": {
+        "default": "mdi:map-marker"
       },
       "station_state": {
         "default": "mdi:home"

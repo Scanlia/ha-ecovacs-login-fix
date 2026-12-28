@@ -2,11 +2,14 @@
 
 from collections.abc import Callable
 from dataclasses import dataclass
+from datetime import datetime
 from typing import override
 
 from deebot_client.capabilities import CapabilityEvent
-from deebot_client.events import Event
+from deebot_client.device import Device
+from deebot_client.events import Event, PositionsEvent, StateEvent
 from deebot_client.events.water_info import MopAttachedEvent
+from deebot_client.models import State
 from sucks import VacBot
 
 from homeassistant.components.binary_sensor import (
@@ -15,16 +18,26 @@ from homeassistant.components.binary_sensor import (
     BinarySensorEntityDescription,
 )
 from homeassistant.const import EntityCategory
-from homeassistant.core import HomeAssistant
+from homeassistant.core import CALLBACK_TYPE, HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
+from homeassistant.helpers.event import async_call_later
 
 from .controller import EcovacsConfigEntry
 from .entity import (
     EcovacsCapabilityEntityDescription,
     EcovacsDescriptionEntity,
+    EcovacsEntity,
     EcovacsLegacyEntity,
 )
-from .util import get_supported_entities
+from .util import PositionTracker, get_supported_entities
+
+# The way to the dock counts as blocked when the device does not come closer by
+# RETURN_MIN_PROGRESS (mm) within RETURN_TIMEOUT (seconds)
+RETURN_TIMEOUT = 180
+RETURN_MIN_PROGRESS = 1000
+# The position is asked for once, this many seconds before the time is up. A
+# device that does not move does not report anything by itself.
+RETURN_CONFIRM = 10
 
 
 @dataclass(kw_only=True, frozen=True)
@@ -61,6 +74,11 @@ async def async_setup_entry(
             config_entry.runtime_data, EcovacsBinarySensor, ENTITY_DESCRIPTIONS
         )
     )
+    async_add_entities(
+        EcovacsDockUnreachableBinarySensor(device)
+        for device in controller.devices
+        if device.capabilities.map
+    )
 
     legacy_entities = []
     for device in controller.legacy_devices:
@@ -90,6 +108,104 @@ class EcovacsBinarySensor[EventT: Event](
             self.async_write_ha_state()
 
         self._subscribe(self._capability.event, on_event)
+
+
+class EcovacsDockUnreachableBinarySensor(
+    EcovacsEntity[CapabilityEvent[StateEvent]],
+    BinarySensorEntity,
+):
+    """On while the device tries to return but does not get closer to its dock."""
+
+    _attr_device_class = BinarySensorDeviceClass.PROBLEM
+    entity_description: BinarySensorEntityDescription = BinarySensorEntityDescription(
+        key="dock_unreachable",
+        translation_key="dock_unreachable",
+        entity_category=EntityCategory.DIAGNOSTIC,
+    )
+
+    def __init__(self, device: Device) -> None:
+        """Initialize the entity."""
+        super().__init__(device, device.capabilities.state)
+        self._tracker = PositionTracker()
+        self._returning = False
+        self._closest: float | None = None
+        self._cancel_timer: CALLBACK_TYPE | None = None
+
+    @override
+    async def async_added_to_hass(self) -> None:
+        """Set up the event listeners now that hass is ready."""
+        await super().async_added_to_hass()
+
+        async def on_state(event: StateEvent) -> None:
+            if event.state == State.RETURNING:
+                if not self._returning:
+                    self._returning = True
+                    self._closest = self._tracker.distance
+                    self._start_timer()
+            elif event.state != State.IDLE or not self._returning:
+                # A device that gives up on its way becomes idle: keep watching
+                self._returning = False
+                self._stop_timer()
+
+            if self._attr_is_on is None or event.state in (
+                State.CLEANING,
+                State.DOCKED,
+            ):
+                self._attr_is_on = False
+            self.async_write_ha_state()
+
+        async def on_position(event: PositionsEvent) -> None:
+            self._tracker.update(event)
+            if not self._returning or (distance := self._tracker.distance) is None:
+                return
+            if self._closest is None:
+                self._closest = distance
+            elif distance <= self._closest - RETURN_MIN_PROGRESS:
+                self._closest = distance
+                self._start_timer()
+                if self._attr_is_on:
+                    self._attr_is_on = False
+                    self.async_write_ha_state()
+
+        self._subscribe(PositionsEvent, on_position)
+        self._subscribe(self._capability.event, on_state)
+
+    @override
+    async def async_will_remove_from_hass(self) -> None:
+        """Stop the timer."""
+        await super().async_will_remove_from_hass()
+        self._stop_timer()
+
+    @callback
+    def _stop_timer(self) -> None:
+        """Stop the timer."""
+        if self._cancel_timer:
+            self._cancel_timer()
+            self._cancel_timer = None
+
+    @callback
+    def _start_timer(self) -> None:
+        """Start to wait for progress."""
+        self._stop_timer()
+        self._cancel_timer = async_call_later(
+            self.hass, RETURN_TIMEOUT - RETURN_CONFIRM, self._confirm
+        )
+
+    @callback
+    def _confirm(self, _: datetime) -> None:
+        """Ask for the position before the time is up."""
+        self._device.events.request_refresh(PositionsEvent)
+        self._cancel_timer = async_call_later(self.hass, RETURN_CONFIRM, self._time_up)
+
+    @callback
+    def _time_up(self, _: datetime) -> None:
+        """Report the problem, unless nothing is known about the way."""
+        self._cancel_timer = None
+        if not self.available or self._closest is None:
+            self._start_timer()
+            return
+        self._attr_is_on = True
+        self.async_write_ha_state()
 
 
 class EcovacsLegacyBatteryChargingSensor(EcovacsLegacyEntity, BinarySensorEntity):

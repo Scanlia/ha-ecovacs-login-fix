@@ -2,7 +2,9 @@
 
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field, fields, replace
-from typing import Any, Self, override
+from datetime import datetime
+from math import hypot
+from typing import TYPE_CHECKING, Any, Self, override
 
 from deebot_client.capabilities import CapabilityEvent, CapabilityLifeSpan, DeviceType
 from deebot_client.device import Device
@@ -13,6 +15,7 @@ from deebot_client.events import (
     LifeSpan,
     LifeSpanEvent,
     NetworkInfoEvent,
+    PositionsEvent,
     StatsEvent,
     TotalStatsEvent,
     station,
@@ -33,12 +36,13 @@ from homeassistant.const import (
     UnitOfArea,
     UnitOfTime,
 )
-from homeassistant.core import HomeAssistant
+from homeassistant.core import CALLBACK_TYPE, HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
+from homeassistant.helpers.event import async_call_later
 from homeassistant.helpers.icon import icon_for_battery_level
 from homeassistant.helpers.typing import StateType, Undefined
 
-from .const import LEGACY_SUPPORTED_LIFESPANS, SUPPORTED_LIFESPANS
+from .const import AT_DOCK_DISTANCE, LEGACY_SUPPORTED_LIFESPANS, SUPPORTED_LIFESPANS
 from .controller import EcovacsConfigEntry
 from .entity import (
     EcovacsCapabilityEntityDescription,
@@ -46,7 +50,27 @@ from .entity import (
     EcovacsEntity,
     EcovacsLegacyEntity,
 )
-from .util import get_name_key, get_options, get_supported_entities
+from .util import (
+    PositionTracker,
+    get_name_key,
+    get_options,
+    get_supported_entities,
+)
+
+ATTR_X = "x"
+ATTR_Y = "y"
+ATTR_HEADING = "heading"
+ATTR_DOCK_X = "dock_x"
+ATTR_DOCK_Y = "dock_y"
+ATTR_DOCK_HEADING = "dock_heading"
+
+# The recorder adds a row for every written state, also when only attributes that
+# it does not record have changed. So write seldom, and only while the device moves.
+POSITION_WRITE_INTERVAL = 2  # seconds
+POSITION_MIN_MOVE = 20  # millimetres
+POSITION_MIN_TURN = 5  # degrees
+# Beyond AT_DOCK_DISTANCE, so that the state does not flip at the edge
+LEFT_DOCK_DISTANCE = 800  # millimetres
 
 
 @dataclass(kw_only=True, frozen=True)
@@ -262,6 +286,11 @@ async def async_setup_entry(
         EcovacsErrorSensor(device, device.capabilities.error)
         for device in controller.devices
     )
+    entities.extend(
+        EcovacsPositionSensor(device, map_capability.position)
+        for device in controller.devices
+        if (map_capability := device.capabilities.map)
+    )
 
     async_add_entities(entities)
 
@@ -386,6 +415,121 @@ class EcovacsErrorSensor(
             self.async_write_ha_state()
 
         self._subscribe(self._capability.event, on_event)
+
+
+class EcovacsPositionSensor(
+    EcovacsEntity[CapabilityEvent[PositionsEvent]],
+    SensorEntity,
+):
+    """Position on the map of the device.
+
+    The state only says whether the device is at its dock. The coordinates are
+    attributes: millimetres, and degrees counter-clockwise.
+    """
+
+    _unrecorded_attributes = frozenset(
+        {
+            ATTR_X,
+            ATTR_Y,
+            ATTR_HEADING,
+            ATTR_DOCK_X,
+            ATTR_DOCK_Y,
+            ATTR_DOCK_HEADING,
+        }
+    )
+    _attr_device_class = SensorDeviceClass.ENUM
+    _attr_options = ["at_dock", "away"]
+    entity_description: SensorEntityDescription = SensorEntityDescription(
+        key="position",
+        translation_key="position",
+        entity_category=EntityCategory.DIAGNOSTIC,
+    )
+
+    def __init__(
+        self, device: Device, capability: CapabilityEvent[PositionsEvent]
+    ) -> None:
+        """Initialize the entity."""
+        super().__init__(device, capability)
+        self._tracker = PositionTracker()
+        self._cancel_pause: CALLBACK_TYPE | None = None
+        self._written: dict[str, int] = {}
+
+    @override
+    async def async_added_to_hass(self) -> None:
+        """Set up the event listeners now that hass is ready."""
+        await super().async_added_to_hass()
+
+        async def on_event(event: PositionsEvent) -> None:
+            self._tracker.update(event)
+            if self._cancel_pause is None:
+                self._write_if_moved()
+
+        self._subscribe(self._capability.event, on_event)
+
+    @override
+    async def async_will_remove_from_hass(self) -> None:
+        """Stop the timer."""
+        await super().async_will_remove_from_hass()
+        if self._cancel_pause:
+            self._cancel_pause()
+            self._cancel_pause = None
+
+    @callback
+    def _pause_over(self, _: datetime) -> None:
+        """Write what came in since the last write."""
+        self._cancel_pause = None
+        self._write_if_moved()
+
+    @callback
+    def _write_if_moved(self) -> None:
+        """Write the position when it differs from the written one."""
+        if (device := self._tracker.device) is None or not self._has_moved():
+            return
+
+        attributes = {ATTR_X: device.x, ATTR_Y: device.y, ATTR_HEADING: device.a}
+        if dock := self._tracker.dock:
+            attributes |= {
+                ATTR_DOCK_X: dock.x,
+                ATTR_DOCK_Y: dock.y,
+                ATTR_DOCK_HEADING: dock.a,
+            }
+        self._attr_extra_state_attributes = self._written = attributes
+
+        if (distance := self._tracker.distance) is not None:
+            limit = (
+                LEFT_DOCK_DISTANCE
+                if self._attr_native_value == "at_dock"
+                else AT_DOCK_DISTANCE
+            )
+            self._attr_native_value = "at_dock" if distance < limit else "away"
+
+        self.async_write_ha_state()
+        self._cancel_pause = async_call_later(
+            self.hass, POSITION_WRITE_INTERVAL, self._pause_over
+        )
+
+    def _has_moved(self) -> bool:
+        """Return if device or dock have moved since the last write."""
+        if not (written := self._written):
+            return True
+
+        device, dock = self._tracker.device, self._tracker.dock
+        if TYPE_CHECKING:
+            assert device is not None
+        turn = abs((device.a - written[ATTR_HEADING] + 180) % 360 - 180)
+        return (
+            turn >= POSITION_MIN_TURN
+            or hypot(device.x - written[ATTR_X], device.y - written[ATTR_Y])
+            >= POSITION_MIN_MOVE
+            or (
+                dock is not None
+                and (dock.x, dock.y, dock.a)
+                != tuple(
+                    written.get(key)
+                    for key in (ATTR_DOCK_X, ATTR_DOCK_Y, ATTR_DOCK_HEADING)
+                )
+            )
+        )
 
 
 class EcovacsLegacyBatterySensor(EcovacsLegacyEntity, SensorEntity):

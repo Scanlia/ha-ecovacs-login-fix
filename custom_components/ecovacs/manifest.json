@@ -26,6 +26,6 @@
     "py-sucks==0.9.11",
     "deebot-client==18.9.0"
   ],
-  "version": "2026.12.3.1",
+  "version": "2026.12.3.2",
   "issue_tracker": "https://github.com/home-assistant/core/issues/194725"
 }
