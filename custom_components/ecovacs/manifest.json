@@ -1,12 +1,19 @@
 {
   "domain": "ecovacs",
   "name": "Ecovacs (temporary login fix)",
+  "categories": [
+    "appliances_cleaning.cleaning",
+    "garden_plants"
+  ],
   "codeowners": [
     "@mib1185",
     "@edenhaus",
     "@Augar"
   ],
   "config_flow": true,
+  "connectivity": [
+    "cloud"
+  ],
   "documentation": "https://www.home-assistant.io/integrations/ecovacs",
   "integration_type": "hub",
   "iot_class": "cloud_push",
@@ -17,8 +24,8 @@
   ],
   "requirements": [
     "py-sucks==0.9.11",
-    "deebot-client==18.5.1"
+    "deebot-client==18.9.0"
   ],
-  "version": "2026.9.3.1",
+  "version": "2026.12.3.1",
   "issue_tracker": "https://github.com/home-assistant/core/issues/194725"
 }

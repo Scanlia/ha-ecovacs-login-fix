@@ -1,15 +1,14 @@
 {
     "config": {
         "abort": {
-            "already_configured": "\u00da\u010det je u\u017e nakonfigurovan\u00fd",
-            "reauth_successful": "Op\u00e4tovn\u00e9 overenie bolo \u00faspe\u0161n\u00e9"
+            "already_configured": "\u00da\u010det je u\u017e nakonfigurovan\u00fd"
         },
         "error": {
             "cannot_connect": "Nepodarilo sa pripoji\u0165",
             "invalid_auth": "Neplatn\u00e9 overenie",
-            "invalid_url": "Neplatn\u00e1 adresa URL",
-            "invalid_url_schema_override_mqtt_url": "Neplatn\u00e1 sch\u00e9ma MQTT URL.\nAdresa URL by mala za\u010d\u00edna\u0165 na `mqtt://` alebo `mqtts://`.",
-            "invalid_url_schema_override_rest_url": "Neplatn\u00e1 sch\u00e9ma adresy URL REST.\nAdresa URL by mala za\u010d\u00edna\u0165 na `http://` alebo `https://`.",
+            "invalid_url": "Neplatn\u00e1 URL",
+            "invalid_url_schema_override_mqtt_url": "Neplatn\u00e1 sch\u00e9ma MQTT URL.\nURL by mala za\u010d\u00edna\u0165 na `mqtt://` alebo `mqtts://`.",
+            "invalid_url_schema_override_rest_url": "Neplatn\u00e1 sch\u00e9ma URL REST.\nURL by mala za\u010d\u00edna\u0165 na `http://` alebo `https://`.",
             "invalid_verification_code": "Overovac\u00ed k\u00f3d je neplatn\u00fd alebo jeho platnos\u0165 vypr\u0161ala.",
             "unknown": "Neo\u010dak\u00e1van\u00e1 chyba"
         },
@@ -24,15 +23,15 @@
                     "verify_mqtt_certificate": "Overenie certifik\u00e1tu MQTT SSL"
                 },
                 "data_description": {
-                    "override_mqtt_url": "Zadajte adresu URL MQTT va\u0161ej samostatne hostovanej in\u0161tancie vr\u00e1tane sch\u00e9my (mqtt/mqtts).",
-                    "override_rest_url": "Zadajte adresu URL REST va\u0161ej samostatne hostovanej in\u0161tancie vr\u00e1tane sch\u00e9my (http/https)."
+                    "override_mqtt_url": "Zadajte URL MQTT va\u0161ej samostatne hostovanej in\u0161tancie vr\u00e1tane sch\u00e9my (mqtt/mqtts).",
+                    "override_rest_url": "Zadajte URL REST va\u0161ej samostatne hostovanej in\u0161tancie vr\u00e1tane sch\u00e9my (http/https)."
                 }
             },
             "device_verification": {
                 "data": {
                     "verification_code": "Overovac\u00ed k\u00f3d"
                 },
-                "description": "Zadajte overovac\u00ed k\u00f3d, ktor\u00fd v\u00e1m Ecovacs poslal {username} potvrdi\u0165 Dom\u00e1ceho asistenta ako d\u00f4veryhodn\u00e9 zariadenie."
+                "description": "Zadajte overovac\u00ed k\u00f3d, ktor\u00fd v\u00e1m Ecovacs poslal {username} potvrdi\u0165 Home Assistant ako d\u00f4veryhodn\u00e9 zariadenie."
             },
             "reauth_confirm": {
                 "data": {
@@ -75,14 +74,29 @@
             "reset_lifespan_dust_bag": {
                 "name": "Obnovi\u0165 \u017eivotnos\u0165 vrecka na prach"
             },
+            "reset_lifespan_dust_bucket": {
+                "name": "Obnovi\u0165 \u017eivotnos\u0165 n\u00e1doby na prach"
+            },
+            "reset_lifespan_dust_case_heap": {
+                "name": "Obnovi\u0165 \u017eivotnos\u0165 filtra n\u00e1doby na prach"
+            },
+            "reset_lifespan_dust_container_filter": {
+                "name": "Obnovi\u0165 \u017eivotnos\u0165 filtra n\u00e1doby na prach"
+            },
             "reset_lifespan_filter": {
                 "name": "Obnovi\u0165 \u017eivotnos\u0165 filtra"
             },
             "reset_lifespan_hand_filter": {
                 "name": "Obnovi\u0165 \u017eivotnos\u0165 ru\u010dn\u00e9ho filtra"
             },
+            "reset_lifespan_heavy_duty_cleaning_solution": {
+                "name": "Obnovi\u0165 \u017eivotnos\u0165 siln\u00e9ho \u010distiaceho roztoku"
+            },
             "reset_lifespan_lens_brush": {
                 "name": "Resetova\u0165 \u017eivotnos\u0165 \u0161tetca objekt\u00edvu"
+            },
+            "reset_lifespan_mop_washing_tray": {
+                "name": "Obnovenie \u017eivotnosti vani\u010dky na um\u00fdvanie mopov"
             },
             "reset_lifespan_round_mop": {
                 "name": "Obnovenie \u017eivotnosti okr\u00fahleho mopu"
@@ -95,6 +109,9 @@
             },
             "reset_lifespan_station_filter": {
                 "name": "Obnovenie \u017eivotnosti filtra stanice"
+            },
+            "reset_lifespan_strainer": {
+                "name": "Obnovi\u0165 \u017eivotnos\u0165 sitka"
             },
             "reset_lifespan_trimmer_brush": {
                 "name": "Obnovenie \u017eivotnosti kefy na orez\u00e1vanie hr\u00e1n"
@@ -119,6 +136,9 @@
             },
             "station_action_empty_dustbin": {
                 "name": "Pr\u00e1zdny smetn\u00fd k\u00f4\u0161"
+            },
+            "station_action_wash_mop": {
+                "name": "Um\u00fdvac\u00ed mop"
             }
         },
         "event": {
@@ -147,6 +167,9 @@
             "cut_direction": {
                 "name": "Smer rezu"
             },
+            "mop_wash_interval": {
+                "name": "Interval um\u00fdvania mopu"
+            },
             "volume": {
                 "name": "Hlasitos\u0165"
             },
@@ -166,6 +189,13 @@
                     "min_15": "15 min\u00fat",
                     "min_25": "25 min\u00fat",
                     "smart": "Smart"
+                }
+            },
+            "efficiency_mode": {
+                "name": "Re\u017eim efekt\u00edvnosti",
+                "state": {
+                    "energy_efficient_mode": "Energeticky \u00fasporn\u00e9",
+                    "standard_mode": "\u0160tandard"
                 }
             },
             "water_amount": {
@@ -211,17 +241,32 @@
             "lifespan_dust_bag": {
                 "name": "\u017divotnos\u0165 prachov\u00e9ho vrecka"
             },
+            "lifespan_dust_bucket": {
+                "name": "\u017divotnos\u0165 n\u00e1doby na prach"
+            },
+            "lifespan_dust_case_heap": {
+                "name": "\u017divotnos\u0165 filtra n\u00e1doby na prach"
+            },
+            "lifespan_dust_container_filter": {
+                "name": "\u017divotnos\u0165 filtra n\u00e1doby na prach"
+            },
             "lifespan_filter": {
                 "name": "\u017divotnos\u0165 filtra"
             },
             "lifespan_hand_filter": {
                 "name": "\u017divotnos\u0165 ru\u010dn\u00e9ho filtra"
             },
+            "lifespan_heavy_duty_cleaning_solution": {
+                "name": "\u017divotnos\u0165 \u010distiaceho roztoku pre n\u00e1ro\u010dn\u00e9 pou\u017eitie"
+            },
             "lifespan_lens_brush": {
                 "name": "\u017divotnos\u0165 \u0161tetca objekt\u00edvu"
             },
             "lifespan_main_brush": {
                 "name": "\u017divotnos\u0165 hlavnej kefy"
+            },
+            "lifespan_mop_washing_tray": {
+                "name": "\u017divotnos\u0165 um\u00fdvacej vani\u010dky na mop"
             },
             "lifespan_round_mop": {
                 "name": "\u017divotnos\u0165 okr\u00fahleho mopu"
@@ -231,6 +276,12 @@
             },
             "lifespan_side_brush": {
                 "name": "\u017divotnos\u0165 bo\u010dnej kefy"
+            },
+            "lifespan_station_filter": {
+                "name": "\u017divotnos\u0165 filtra stanice"
+            },
+            "lifespan_strainer": {
+                "name": "\u017divotnos\u0165 sitka"
             },
             "lifespan_trimmer_brush": {
                 "name": "\u017divotnos\u0165 kefy zastrih\u00e1va\u010da okrajov"
@@ -300,6 +351,9 @@
             "advanced_mode": {
                 "name": "Roz\u0161\u00edren\u00fd re\u017eim"
             },
+            "auto_empty": {
+                "name": "Automatick\u00e9 vypr\u00e1zdnenie"
+            },
             "border_spin": {
                 "name": "To\u010denie okraja"
             },
@@ -350,6 +404,15 @@
         }
     },
     "exceptions": {
+        "device_verification_required": {
+            "message": "Je potrebn\u00e9 overenie zariadenia"
+        },
+        "invalid_auth": {
+            "message": "Neplatn\u00e9 poverenia"
+        },
+        "setup_error": {
+            "message": "Chyba po\u010das nastavenia"
+        },
         "vacuum_raw_get_positions_not_supported": {
             "message": "Z\u00edskavanie poz\u00edci\u00ed nab\u00edja\u010diek a samotn\u00e9ho zariadenia nie je podporovan\u00e9"
         },

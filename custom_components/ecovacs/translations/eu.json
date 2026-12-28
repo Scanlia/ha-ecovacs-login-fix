@@ -1,8 +1,7 @@
 {
     "config": {
         "abort": {
-            "already_configured": "Kontua dagoeneko konfiguratuta dago",
-            "reauth_successful": "Berrautortzea arrakastatsua izan da"
+            "already_configured": "Kontua dagoeneko konfiguratuta dago"
         },
         "error": {
             "cannot_connect": "Konexioak huts egin du",
@@ -45,7 +44,7 @@
                     "event_type": {
                         "state": {
                             "finished": "Amaituta",
-                            "finished_with_warnings": "Abixuekin amaituta"
+                            "finished_with_warnings": "Abisuekin amaituta"
                         }
                     }
                 }

@@ -1,8 +1,7 @@
 {
     "config": {
         "abort": {
-            "already_configured": "\u00da\u010det je ji\u017e nastaven",
-            "reauth_successful": "Op\u011btovn\u00e9 ov\u011b\u0159en\u00ed bylo \u00fasp\u011b\u0161n\u00e9"
+            "already_configured": "\u00da\u010det je ji\u017e nastaven"
         },
         "error": {
             "cannot_connect": "Nepoda\u0159ilo se p\u0159ipojit",
@@ -75,14 +74,29 @@
             "reset_lifespan_dust_bag": {
                 "name": "Resetovat \u017eivotnost s\u00e1\u010dku na prach"
             },
+            "reset_lifespan_dust_bucket": {
+                "name": "Resetovat \u017eivotnost n\u00e1doby na prach"
+            },
+            "reset_lifespan_dust_case_heap": {
+                "name": "Resetovat \u017eivotnost filtru na prach"
+            },
+            "reset_lifespan_dust_container_filter": {
+                "name": "Resetovat \u017eivotnost filtru n\u00e1doby na prach"
+            },
             "reset_lifespan_filter": {
                 "name": "Resetovat \u017eivotnost filtru"
             },
             "reset_lifespan_hand_filter": {
                 "name": "Resetovat \u017eivotnost ru\u010dn\u00edho filtru"
             },
+            "reset_lifespan_heavy_duty_cleaning_solution": {
+                "name": "Resetovat \u017eivotnost \u010dist\u00edc\u00edho roztoku"
+            },
             "reset_lifespan_lens_brush": {
                 "name": "Resetovat \u017eivotnost kart\u00e1\u010de \u010do\u010dky"
+            },
+            "reset_lifespan_mop_washing_tray": {
+                "name": "Resetovat \u017eivotnost prac\u00ed misky mopu"
             },
             "reset_lifespan_round_mop": {
                 "name": "Resetovat \u017eivotnost kulat\u00e9ho mopu"
@@ -95,6 +109,9 @@
             },
             "reset_lifespan_station_filter": {
                 "name": "Resetovat \u017eivotnost filtru stanice"
+            },
+            "reset_lifespan_strainer": {
+                "name": "Resetovat \u017eivotnost s\u00edtka"
             },
             "reset_lifespan_trimmer_brush": {
                 "name": "Resetovat \u017eivotnost kart\u00e1\u010de struny"
@@ -119,6 +136,9 @@
             },
             "station_action_empty_dustbin": {
                 "name": "Vypr\u00e1zdnit z\u00e1sobn\u00edk na prach"
+            },
+            "station_action_wash_mop": {
+                "name": "Pran\u00ed mopu"
             }
         },
         "event": {
@@ -147,6 +167,9 @@
             "cut_direction": {
                 "name": "Sm\u011br \u0159ezu"
             },
+            "mop_wash_interval": {
+                "name": "Interval pran\u00ed mopu"
+            },
             "volume": {
                 "name": "Objem"
             },
@@ -168,11 +191,18 @@
                     "smart": "Chyt\u0159e"
                 }
             },
+            "efficiency_mode": {
+                "name": "Re\u017eim efektivity",
+                "state": {
+                    "energy_efficient_mode": "Energeticky \u00fasporn\u00fd",
+                    "standard_mode": "Standardn\u00ed"
+                }
+            },
             "water_amount": {
                 "name": "\u00darove\u0148 pr\u016ftoku vody",
                 "state": {
-                    "high": "Vysok\u00e1",
-                    "low": "N\u00edzk\u00e1",
+                    "high": "Vysok\u00e9",
+                    "low": "N\u00edzk\u00e9",
                     "medium": "St\u0159edn\u00ed",
                     "ultrahigh": "Ultravysok\u00e9"
                 }
@@ -211,17 +241,32 @@
             "lifespan_dust_bag": {
                 "name": "\u017divotnost prachov\u00e9ho s\u00e1\u010dku"
             },
+            "lifespan_dust_bucket": {
+                "name": "\u017divotnost n\u00e1doby na prach"
+            },
+            "lifespan_dust_case_heap": {
+                "name": "\u017divotnost filtru na prach"
+            },
+            "lifespan_dust_container_filter": {
+                "name": "\u017divotnost filtru n\u00e1doby na prach"
+            },
             "lifespan_filter": {
                 "name": "\u017divotnost filtru"
             },
             "lifespan_hand_filter": {
                 "name": "\u017divotnost ru\u010dn\u00edho filtru"
             },
+            "lifespan_heavy_duty_cleaning_solution": {
+                "name": "\u017divotnost \u010dist\u00edc\u00edho roztoku"
+            },
             "lifespan_lens_brush": {
                 "name": "\u017divotnost kart\u00e1\u010de \u010do\u010dky"
             },
             "lifespan_main_brush": {
                 "name": "\u017divotnost hlavn\u00edho kart\u00e1\u010de"
+            },
+            "lifespan_mop_washing_tray": {
+                "name": "\u017divotnost prac\u00ed misky mopu"
             },
             "lifespan_round_mop": {
                 "name": "\u017divotnost kulat\u00e9ho mopu"
@@ -231,6 +276,12 @@
             },
             "lifespan_side_brush": {
                 "name": "\u017divotnost bo\u010dn\u00edho kart\u00e1\u010de"
+            },
+            "lifespan_station_filter": {
+                "name": "\u017divotnost filtru stanice"
+            },
+            "lifespan_strainer": {
+                "name": "\u017divotnost s\u00edtka"
             },
             "lifespan_trimmer_brush": {
                 "name": "\u017divotnost kart\u00e1\u010de struny"
@@ -261,7 +312,7 @@
                 "state": {
                     "drying_mop": "Su\u0161\u00edc\u00ed mop",
                     "emptying_dustbin": "Vyprazd\u0148ov\u00e1n\u00ed z\u00e1sobn\u00edku na prach",
-                    "idle": "Ne\u010dinn\u00e1",
+                    "idle": "Ne\u010dinn\u00e9",
                     "washing_mop": "Myc\u00ed mop"
                 }
             },
@@ -299,6 +350,9 @@
         "switch": {
             "advanced_mode": {
                 "name": "Pokro\u010dil\u00fd re\u017eim"
+            },
+            "auto_empty": {
+                "name": "Automatick\u00e9 vypr\u00e1zdn\u011bn\u00ed"
             },
             "border_spin": {
                 "name": "Oto\u010den\u00ed okraje"
@@ -350,6 +404,15 @@
         }
     },
     "exceptions": {
+        "device_verification_required": {
+            "message": "Je nutn\u00e9 ov\u011b\u0159en\u00ed za\u0159\u00edzen\u00ed"
+        },
+        "invalid_auth": {
+            "message": "Neplatn\u00e9 p\u0159ihla\u0161ovac\u00ed \u00fadaje"
+        },
+        "setup_error": {
+            "message": "Chyba b\u011bhem nastaven\u00ed"
+        },
         "vacuum_raw_get_positions_not_supported": {
             "message": "Z\u00edsk\u00e1v\u00e1n\u00ed poloh nab\u00edje\u010dek a samotn\u00e9ho za\u0159\u00edzen\u00ed nen\u00ed podporov\u00e1no"
         },

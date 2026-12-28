@@ -1,8 +1,7 @@
 {
     "config": {
         "abort": {
-            "already_configured": "La cuenta ya est\u00e1 configurada",
-            "reauth_successful": "La autenticaci\u00f3n se volvi\u00f3 a realizar correctamente"
+            "already_configured": "La cuenta ya est\u00e1 configurada"
         },
         "error": {
             "cannot_connect": "No se pudo conectar",
@@ -75,14 +74,29 @@
             "reset_lifespan_dust_bag": {
                 "name": "Restablecer la vida \u00fatil de la bolsa de polvo"
             },
+            "reset_lifespan_dust_bucket": {
+                "name": "Restablecer la vida \u00fatil del dep\u00f3sito de polvo"
+            },
+            "reset_lifespan_dust_case_heap": {
+                "name": "Restablecer la vida \u00fatil del filtro del dep\u00f3sito de polvo"
+            },
+            "reset_lifespan_dust_container_filter": {
+                "name": "Restablecer la vida \u00fatil del filtro del dep\u00f3sito de polvo"
+            },
             "reset_lifespan_filter": {
                 "name": "Restablecer la vida \u00fatil del filtro"
             },
             "reset_lifespan_hand_filter": {
                 "name": "Restablecer la vida \u00fatil del filtro de manos"
             },
+            "reset_lifespan_heavy_duty_cleaning_solution": {
+                "name": "Restablecer la vida \u00fatil de la soluci\u00f3n de limpieza intensiva"
+            },
             "reset_lifespan_lens_brush": {
                 "name": "Restablecer la vida \u00fatil del cepillo de lentes"
+            },
+            "reset_lifespan_mop_washing_tray": {
+                "name": "Restablecer la vida \u00fatil de la bandeja de lavado de la mopa"
             },
             "reset_lifespan_round_mop": {
                 "name": "Restablecer la vida \u00fatil de la mopa redonda"
@@ -95,6 +109,9 @@
             },
             "reset_lifespan_station_filter": {
                 "name": "Restablecer la vida \u00fatil del filtro de la estaci\u00f3n"
+            },
+            "reset_lifespan_strainer": {
+                "name": "Restablecer la vida \u00fatil del filtro"
             },
             "reset_lifespan_trimmer_brush": {
                 "name": "Restablecer la vida \u00fatil del cepillo recortabordes"
@@ -119,6 +136,9 @@
             },
             "station_action_empty_dustbin": {
                 "name": "Vaciar el dep\u00f3sito de suciedad"
+            },
+            "station_action_wash_mop": {
+                "name": "Lavar la mopa"
             }
         },
         "event": {
@@ -147,6 +167,9 @@
             "cut_direction": {
                 "name": "Direcci\u00f3n de corte"
             },
+            "mop_wash_interval": {
+                "name": "Intervalo de lavado de la mopa"
+            },
             "volume": {
                 "name": "Volumen"
             },
@@ -166,6 +189,13 @@
                     "min_15": "15 minutos",
                     "min_25": "25 minutos",
                     "smart": "Inteligente"
+                }
+            },
+            "efficiency_mode": {
+                "name": "Modo de eficiencia",
+                "state": {
+                    "energy_efficient_mode": "Eficiente energ\u00e9ticamente",
+                    "standard_mode": "Est\u00e1ndar"
                 }
             },
             "water_amount": {
@@ -211,17 +241,32 @@
             "lifespan_dust_bag": {
                 "name": "Vida \u00fatil de la bolsa de polvo"
             },
+            "lifespan_dust_bucket": {
+                "name": "Vida \u00fatil del dep\u00f3sito de polvo"
+            },
+            "lifespan_dust_case_heap": {
+                "name": "Vida \u00fatil del filtro del dep\u00f3sito de polvo"
+            },
+            "lifespan_dust_container_filter": {
+                "name": "Vida \u00fatil del filtro del dep\u00f3sito de polvo"
+            },
             "lifespan_filter": {
                 "name": "Vida \u00fatil del filtro"
             },
             "lifespan_hand_filter": {
                 "name": "Vida \u00fatil del filtro de manos"
             },
+            "lifespan_heavy_duty_cleaning_solution": {
+                "name": "Vida \u00fatil de la soluci\u00f3n de limpieza intensiva"
+            },
             "lifespan_lens_brush": {
                 "name": "Vida \u00fatil del cepillo de lentes"
             },
             "lifespan_main_brush": {
                 "name": "Vida \u00fatil del cepillo principal"
+            },
+            "lifespan_mop_washing_tray": {
+                "name": "Vida \u00fatil de la bandeja de lavado de la mopa"
             },
             "lifespan_round_mop": {
                 "name": "Vida \u00fatil de la mopa redonda"
@@ -231,6 +276,12 @@
             },
             "lifespan_side_brush": {
                 "name": "Vida \u00fatil del cepillo lateral"
+            },
+            "lifespan_station_filter": {
+                "name": "Vida \u00fatil del filtro de la estaci\u00f3n"
+            },
+            "lifespan_strainer": {
+                "name": "Vida \u00fatil del filtro"
             },
             "lifespan_trimmer_brush": {
                 "name": "Vida \u00fatil del cepillo recortabordes"
@@ -300,6 +351,9 @@
             "advanced_mode": {
                 "name": "Modo avanzado"
             },
+            "auto_empty": {
+                "name": "Vaciado autom\u00e1tico"
+            },
             "border_spin": {
                 "name": "Giro de borde"
             },
@@ -350,6 +404,15 @@
         }
     },
     "exceptions": {
+        "device_verification_required": {
+            "message": "Se requiere la verificaci\u00f3n del dispositivo"
+        },
+        "invalid_auth": {
+            "message": "Credenciales no v\u00e1lidas"
+        },
+        "setup_error": {
+            "message": "Error durante la configuraci\u00f3n"
+        },
         "vacuum_raw_get_positions_not_supported": {
             "message": "No es posible recuperar las posiciones de los cargadores ni del propio dispositivo"
         },

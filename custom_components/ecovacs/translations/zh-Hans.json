@@ -1,8 +1,7 @@
 {
     "config": {
         "abort": {
-            "already_configured": "\u8d26\u6237\u5df2\u914d\u7f6e",
-            "reauth_successful": "\u91cd\u65b0\u8ba4\u8bc1\u6210\u529f"
+            "already_configured": "\u8d26\u6237\u5df2\u914d\u7f6e"
         },
         "error": {
             "cannot_connect": "\u8fde\u63a5\u5931\u8d25",

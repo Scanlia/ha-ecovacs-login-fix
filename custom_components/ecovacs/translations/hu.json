@@ -9,6 +9,7 @@
             "invalid_url": "\u00c9rv\u00e9nytelen URL",
             "invalid_url_schema_override_mqtt_url": "\u00c9rv\u00e9nytelen MQTT URL s\u00e9ma.\nAz URL-nek `mqtt://` vagy `mqtts://`-el kell kezd\u0151dnie.",
             "invalid_url_schema_override_rest_url": "\u00c9rv\u00e9nytelen REST URL s\u00e9ma.\nAz URL-nek `http://` -vel vagy `https://` -el kell kezd\u0151dnie.",
+            "invalid_verification_code": "Az ellen\u0151rz\u0151 k\u00f3d \u00e9rv\u00e9nytelen vagy lej\u00e1rt.",
             "unknown": "V\u00e1ratlan hiba"
         },
         "step": {
@@ -25,6 +26,18 @@
                     "override_mqtt_url": "Adja meg a saj\u00e1t \u00fczemeltet\u00e9s\u0171 p\u00e9ld\u00e1ny MQTT URL-c\u00edm\u00e9t, bele\u00e9rtve a s\u00e9m\u00e1t (mqtt/mqtts).",
                     "override_rest_url": "Adja meg a saj\u00e1t \u00fczemeltet\u00e9s\u0171 p\u00e9ld\u00e1ny REST URL-c\u00edm\u00e9t, bele\u00e9rtve a s\u00e9m\u00e1t (http/https)."
                 }
+            },
+            "device_verification": {
+                "data": {
+                    "verification_code": "Ellen\u0151rz\u0151 k\u00f3d"
+                },
+                "description": "Adja meg az Ecovacs \u00e1ltal a(z) {username} c\u00edmre k\u00fcld\u00f6tt ellen\u0151rz\u0151 k\u00f3dot, hogy a Home Assistant megb\u00edzhat\u00f3 eszk\u00f6zk\u00e9nt legyen meger\u0151s\u00edtve."
+            },
+            "reauth_confirm": {
+                "data": {
+                    "password": "Jelsz\u00f3"
+                },
+                "description": "Adja meg a(z) {username} felhaszn\u00e1l\u00f3 Ecovacs jelszav\u00e1t az integr\u00e1ci\u00f3 \u00fajracsatlakoztat\u00e1s\u00e1hoz."
             },
             "user": {
                 "data": {
@@ -55,8 +68,20 @@
             "reset_lifespan_brush": {
                 "name": "F\u0151kefe \u00e9lettartam\u00e1nak null\u00e1z\u00e1sa"
             },
+            "reset_lifespan_cleaning_solution": {
+                "name": "Tiszt\u00edt\u00f3folyad\u00e9k \u00e9lettartam\u00e1nak vissza\u00e1ll\u00edt\u00e1sa"
+            },
             "reset_lifespan_dust_bag": {
                 "name": "Porzs\u00e1k \u00e9lettartam\u00e1nak vissza\u00e1ll\u00edt\u00e1sa"
+            },
+            "reset_lifespan_dust_bucket": {
+                "name": "Porgy\u0171jt\u0151 \u00e9lettartam\u00e1nak vissza\u00e1ll\u00edt\u00e1sa"
+            },
+            "reset_lifespan_dust_case_heap": {
+                "name": "Porgy\u0171jt\u0151 sz\u0171r\u0151 \u00e9lettartam\u00e1nak vissza\u00e1ll\u00edt\u00e1sa"
+            },
+            "reset_lifespan_dust_container_filter": {
+                "name": "Portart\u00e1ly sz\u0171r\u0151 \u00e9lettartam\u00e1nak vissza\u00e1ll\u00edt\u00e1sa"
             },
             "reset_lifespan_filter": {
                 "name": "Sz\u0171r\u0151 \u00e9lettartam\u00e1nak null\u00e1z\u00e1sa"
@@ -64,11 +89,20 @@
             "reset_lifespan_hand_filter": {
                 "name": "K\u00e9zisz\u0171r\u0151 \u00e9lettartam\u00e1nak vissza\u00e1ll\u00edt\u00e1sa"
             },
+            "reset_lifespan_heavy_duty_cleaning_solution": {
+                "name": "Er\u0151s tiszt\u00edt\u00f3folyad\u00e9k \u00e9lettartam\u00e1nak vissza\u00e1ll\u00edt\u00e1sa"
+            },
             "reset_lifespan_lens_brush": {
                 "name": "Objekt\u00edvkefe \u00e9lettartam\u00e1nak vissza\u00e1ll\u00edt\u00e1sa"
             },
+            "reset_lifespan_mop_washing_tray": {
+                "name": "Felmos\u00f3 p\u00e1rna mos\u00f3t\u00e1lca \u00e9lettartam\u00e1nak vissza\u00e1ll\u00edt\u00e1sa"
+            },
             "reset_lifespan_round_mop": {
                 "name": "Kerek felmos\u00f3 p\u00e1rna \u00e9lettartam\u00e1nak vissza\u00e1ll\u00edt\u00e1sa"
+            },
+            "reset_lifespan_sewage_box": {
+                "name": "Szennyv\u00edztart\u00e1ly \u00e9lettartam\u00e1nak vissza\u00e1ll\u00edt\u00e1sa"
             },
             "reset_lifespan_side_brush": {
                 "name": "Oldalkefe \u00e9lettartam\u00e1nak null\u00e1z\u00e1sa"
@@ -76,11 +110,23 @@
             "reset_lifespan_station_filter": {
                 "name": "Dokkol\u00f3sz\u0171r\u0151 \u00e9lettartam\u00e1nak vissza\u00e1ll\u00edt\u00e1sa"
             },
+            "reset_lifespan_strainer": {
+                "name": "Sz\u0171r\u0151szita \u00e9lettartam\u00e1nak vissza\u00e1ll\u00edt\u00e1sa"
+            },
+            "reset_lifespan_trimmer_brush": {
+                "name": "Szeg\u00e9lyny\u00edr\u00f3 kefe \u00e9lettartam\u00e1nak vissza\u00e1ll\u00edt\u00e1sa"
+            },
             "reset_lifespan_unit_care": {
                 "name": "Eszk\u00f6zkarbantart\u00e1s \u00e9lettartam\u00e1nak vissza\u00e1ll\u00edt\u00e1sa"
             },
             "reset_lifespan_uv_sanitizer": {
                 "name": "UV fert\u0151tlen\u00edt\u0151 \u00e9lettartam\u00e1nak vissza\u00e1ll\u00edt\u00e1sa"
+            },
+            "reset_lifespan_water_sink": {
+                "name": "V\u00edztart\u00e1ly \u00e9lettartam\u00e1nak vissza\u00e1ll\u00edt\u00e1sa"
+            },
+            "reset_lifespan_weed_rope": {
+                "name": "Szeg\u00e9lyny\u00edr\u00f3 damil \u00e9lettartam\u00e1nak vissza\u00e1ll\u00edt\u00e1sa"
             },
             "station_action_clean_base": {
                 "name": "Dokkol\u00f3 tiszt\u00edt\u00e1sa"
@@ -90,6 +136,9 @@
             },
             "station_action_empty_dustbin": {
                 "name": "Portart\u00e1ly ki\u00fcr\u00edt\u00e9se"
+            },
+            "station_action_wash_mop": {
+                "name": "Felmos\u00f3 p\u00e1rna mos\u00e1sa"
             }
         },
         "event": {
@@ -113,10 +162,13 @@
         },
         "number": {
             "clean_count": {
-                "name": "Tiszt\u00edt\u00e1si sz\u00e1m"
+                "name": "Tiszt\u00edt\u00e1si menetek sz\u00e1ma"
             },
             "cut_direction": {
                 "name": "V\u00e1g\u00e1si ir\u00e1ny"
+            },
+            "mop_wash_interval": {
+                "name": "Felmos\u00f3 p\u00e1rna mos\u00e1si id\u0151k\u00f6ze"
             },
             "volume": {
                 "name": "Hanger\u0151"
@@ -137,6 +189,13 @@
                     "min_15": "15 perc",
                     "min_25": "25 perc",
                     "smart": "Intelligens"
+                }
+            },
+            "efficiency_mode": {
+                "name": "Hat\u00e9konys\u00e1gi m\u00f3d",
+                "state": {
+                    "energy_efficient_mode": "Energiatakar\u00e9kos",
+                    "standard_mode": "Norm\u00e1l"
                 }
             },
             "water_amount": {
@@ -176,8 +235,20 @@
             "lifespan_brush": {
                 "name": "F\u0151kefe \u00e9lettartam"
             },
+            "lifespan_cleaning_solution": {
+                "name": "Tiszt\u00edt\u00f3folyad\u00e9k \u00e9lettartama"
+            },
             "lifespan_dust_bag": {
                 "name": "Porzs\u00e1k \u00e9lettartama"
+            },
+            "lifespan_dust_bucket": {
+                "name": "Porgy\u0171jt\u0151 \u00e9lettartama"
+            },
+            "lifespan_dust_case_heap": {
+                "name": "Porgy\u0171jt\u0151 sz\u0171r\u0151 \u00e9lettartama"
+            },
+            "lifespan_dust_container_filter": {
+                "name": "Portart\u00e1ly sz\u0171r\u0151 \u00e9lettartama"
             },
             "lifespan_filter": {
                 "name": "Sz\u0171r\u0151 \u00e9lettartam"
@@ -185,23 +256,47 @@
             "lifespan_hand_filter": {
                 "name": "K\u00e9zisz\u0171r\u0151 \u00e9lettartama"
             },
+            "lifespan_heavy_duty_cleaning_solution": {
+                "name": "Er\u0151s tiszt\u00edt\u00f3folyad\u00e9k \u00e9lettartama"
+            },
             "lifespan_lens_brush": {
-                "name": "Tiszt\u00edt\u00f3kefe \u00e9lettartam"
+                "name": "Objekt\u00edvkefe \u00e9lettartama"
             },
             "lifespan_main_brush": {
                 "name": "F\u0151kefe \u00e9lettartam"
             },
+            "lifespan_mop_washing_tray": {
+                "name": "Felmos\u00f3 p\u00e1rna mos\u00f3t\u00e1lca \u00e9lettartama"
+            },
             "lifespan_round_mop": {
                 "name": "Kerek felmos\u00f3 p\u00e1rna \u00e9lettartama"
             },
+            "lifespan_sewage_box": {
+                "name": "Szennyv\u00edztart\u00e1ly \u00e9lettartama"
+            },
             "lifespan_side_brush": {
                 "name": "Oldalkefe \u00e9lettartam"
+            },
+            "lifespan_station_filter": {
+                "name": "Dokkol\u00f3sz\u0171r\u0151 \u00e9lettartama"
+            },
+            "lifespan_strainer": {
+                "name": "Sz\u0171r\u0151szita \u00e9lettartama"
+            },
+            "lifespan_trimmer_brush": {
+                "name": "Szeg\u00e9lyny\u00edr\u00f3 kefe \u00e9lettartama"
             },
             "lifespan_unit_care": {
                 "name": "Eszk\u00f6zkarbantart\u00e1s \u00e9lettartama"
             },
             "lifespan_uv_sanitizer": {
                 "name": "UV fert\u0151tlen\u00edt\u0151 \u00e9lettartama"
+            },
+            "lifespan_water_sink": {
+                "name": "V\u00edztart\u00e1ly \u00e9lettartama"
+            },
+            "lifespan_weed_rope": {
+                "name": "Szeg\u00e9lyny\u00edr\u00f3 damil \u00e9lettartama"
             },
             "network_ip": {
                 "name": "IP-c\u00edm"
@@ -224,25 +319,43 @@
             "stats_area": {
                 "name": "Tiszt\u00edtott ter\u00fclet"
             },
+            "stats_area_mower": {
+                "name": "Leny\u00edrt ter\u00fclet"
+            },
             "stats_time": {
-                "name": "Tiszt\u00edtott id\u0151"
+                "name": "Tiszt\u00edt\u00e1s id\u0151tartama"
+            },
+            "stats_time_mower": {
+                "name": "Ny\u00edr\u00e1s id\u0151tartama"
             },
             "total_stats_area": {
                 "name": "Teljes megtiszt\u00edtott ter\u00fclet"
             },
+            "total_stats_area_mower": {
+                "name": "\u00d6sszes leny\u00edrt ter\u00fclet"
+            },
             "total_stats_cleanings": {
                 "name": "\u00d6sszes tiszt\u00edt\u00e1s"
             },
+            "total_stats_cleanings_mower": {
+                "name": "\u00d6sszes f\u0171ny\u00edr\u00e1s"
+            },
             "total_stats_time": {
                 "name": "Teljes tiszt\u00edt\u00e1si id\u0151"
+            },
+            "total_stats_time_mower": {
+                "name": "\u00d6sszes f\u0171ny\u00edr\u00e1si id\u0151"
             }
         },
         "switch": {
             "advanced_mode": {
                 "name": "Halad\u00f3 \u00fczemm\u00f3d"
             },
+            "auto_empty": {
+                "name": "Automatikus \u00fcr\u00edt\u00e9s"
+            },
             "border_spin": {
-                "name": "Sz\u00e9lp\u00f6rg\u00e9s"
+                "name": "Szeg\u00e9lytiszt\u00edt\u00e1s forg\u00f3 felmos\u00f3val"
             },
             "border_switch": {
                 "name": "Hat\u00e1r kapcsol\u00f3"
@@ -263,13 +376,13 @@
                 "name": "T\u00e9rk\u00e9phat\u00e1r-\u00e1tmenet figyelmeztet\u00e9s"
             },
             "move_up_warning": {
-                "name": "Mozgat\u00e1s felfel\u00e9 figyelmeztet\u00e9s"
+                "name": "Felemel\u00e9si figyelmeztet\u00e9s"
             },
             "safe_protect": {
-                "name": "Biztons\u00e1gos v\u00e9delem"
+                "name": "Biztons\u00e1gi v\u00e9delem"
             },
             "true_detect": {
-                "name": "Val\u00f3di \u00e9rz\u00e9kel\u00e9s"
+                "name": "TrueDetect"
             }
         },
         "vacuum": {
@@ -291,6 +404,15 @@
         }
     },
     "exceptions": {
+        "device_verification_required": {
+            "message": "Eszk\u00f6zellen\u0151rz\u00e9s sz\u00fcks\u00e9ges"
+        },
+        "invalid_auth": {
+            "message": "\u00c9rv\u00e9nytelen hiteles\u00edt\u0151 adatok"
+        },
+        "setup_error": {
+            "message": "Hiba t\u00f6rt\u00e9nt a be\u00e1ll\u00edt\u00e1s sor\u00e1n"
+        },
         "vacuum_raw_get_positions_not_supported": {
             "message": "A t\u00f6lt\u0151k \u00e9s az eszk\u00f6z poz\u00edci\u00f3inak lek\u00e9r\u00e9se nem t\u00e1mogatott"
         },

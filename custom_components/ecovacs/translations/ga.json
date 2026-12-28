@@ -1,8 +1,7 @@
 {
     "config": {
         "abort": {
-            "already_configured": "T\u00e1 an cuntas cumraithe cheana f\u00e9in",
-            "reauth_successful": "D'\u00e9irigh leis an athfh\u00edordheimhni\u00fa"
+            "already_configured": "T\u00e1 an cuntas cumraithe cheana f\u00e9in"
         },
         "error": {
             "cannot_connect": "Theip ar an nascadh",
@@ -75,14 +74,29 @@
             "reset_lifespan_dust_bag": {
                 "name": "Athshocraigh saolr\u00e9 an mh\u00e1la deannaigh"
             },
+            "reset_lifespan_dust_bucket": {
+                "name": "Athshocraigh saolr\u00e9 an bhabhla deannaigh"
+            },
+            "reset_lifespan_dust_case_heap": {
+                "name": "Athshocraigh saolr\u00e9 scagaire an bhosca deannaigh"
+            },
+            "reset_lifespan_dust_container_filter": {
+                "name": "Athshocraigh saolr\u00e9 scagaire an choime\u00e1d\u00e1in deannaigh"
+            },
             "reset_lifespan_filter": {
                 "name": "Athshocraigh saolr\u00e9 an scagaire"
             },
             "reset_lifespan_hand_filter": {
                 "name": "Athshocraigh saolr\u00e9 an scagaire l\u00e1imhe"
             },
+            "reset_lifespan_heavy_duty_cleaning_solution": {
+                "name": "Athshocraigh saolr\u00e9 an tuaslag\u00e1in ghlantach\u00e1in throma"
+            },
             "reset_lifespan_lens_brush": {
                 "name": "Athshocraigh saolr\u00e9 scuab lionsa"
+            },
+            "reset_lifespan_mop_washing_tray": {
+                "name": "Athshocraigh saolr\u00e9 thr\u00e1idire n\u00edoch\u00e1in an mhopa"
             },
             "reset_lifespan_round_mop": {
                 "name": "Athshocraigh saolr\u00e9 mopa babhta"
@@ -95,6 +109,9 @@
             },
             "reset_lifespan_station_filter": {
                 "name": "Athshocraigh saolr\u00e9 scagaire an st\u00e1isi\u00fain"
+            },
+            "reset_lifespan_strainer": {
+                "name": "Athshocraigh saolr\u00e9 an scagaire"
             },
             "reset_lifespan_trimmer_brush": {
                 "name": "Athshocraigh saolr\u00e9 scuab an trimmer imeall"
@@ -119,6 +136,9 @@
             },
             "station_action_empty_dustbin": {
                 "name": "Bosca bruscair folamh"
+            },
+            "station_action_wash_mop": {
+                "name": "Nigh an mop"
             }
         },
         "event": {
@@ -147,6 +167,9 @@
             "cut_direction": {
                 "name": "Treo gearrtha"
             },
+            "mop_wash_interval": {
+                "name": "Eatramh n\u00edoch\u00e1in an mhoip"
+            },
             "volume": {
                 "name": "Toirt"
             },
@@ -166,6 +189,13 @@
                     "min_15": "15 n\u00f3im\u00e9ad",
                     "min_25": "25 n\u00f3im\u00e9ad",
                     "smart": "Cliste"
+                }
+            },
+            "efficiency_mode": {
+                "name": "M\u00f3d \u00e9ifeacht\u00falachta",
+                "state": {
+                    "energy_efficient_mode": "\u00c9ifeacht\u00fail \u00f3 thaobh fuinnimh de",
+                    "standard_mode": "Caighde\u00e1nach"
                 }
             },
             "water_amount": {
@@ -211,17 +241,32 @@
             "lifespan_dust_bag": {
                 "name": "Saolr\u00e9 an mh\u00e1la deannaigh"
             },
+            "lifespan_dust_bucket": {
+                "name": "Saolr\u00e9 an choime\u00e1d\u00e1in deannaigh"
+            },
+            "lifespan_dust_case_heap": {
+                "name": "Saolr\u00e9 scagaire an bhosca deannaigh"
+            },
+            "lifespan_dust_container_filter": {
+                "name": "Saolr\u00e9 scagaire an choime\u00e1d\u00e1in deannaigh"
+            },
             "lifespan_filter": {
                 "name": "Saolr\u00e9 an scagaire"
             },
             "lifespan_hand_filter": {
                 "name": "Saolr\u00e9 scagaire l\u00e1imhe"
             },
+            "lifespan_heavy_duty_cleaning_solution": {
+                "name": "Saolr\u00e9 r\u00e9itigh ghlantach\u00e1in thromshaothair"
+            },
             "lifespan_lens_brush": {
                 "name": "Saolr\u00e9 scuab lionsa"
             },
             "lifespan_main_brush": {
                 "name": "Saolr\u00e9 an phr\u00edomhscuab"
+            },
+            "lifespan_mop_washing_tray": {
+                "name": "Saolr\u00e9 tr\u00e1idire n\u00edoch\u00e1in mopa"
             },
             "lifespan_round_mop": {
                 "name": "Saolr\u00e9 mopa babhta"
@@ -231,6 +276,12 @@
             },
             "lifespan_side_brush": {
                 "name": "Saolr\u00e9 scuab taobh"
+            },
+            "lifespan_station_filter": {
+                "name": "Saolr\u00e9 scagaire an st\u00e1isi\u00fain"
+            },
+            "lifespan_strainer": {
+                "name": "Saolr\u00e9 an scagaire"
             },
             "lifespan_trimmer_brush": {
                 "name": "Saolr\u00e9 scuab gearrth\u00f3ra imeall"
@@ -300,6 +351,9 @@
             "advanced_mode": {
                 "name": "M\u00f3d ardleibh\u00e9il"
             },
+            "auto_empty": {
+                "name": "Folmh\u00fa uathoibr\u00edoch"
+            },
             "border_spin": {
                 "name": "Casadh teorann"
             },
@@ -350,6 +404,15 @@
         }
     },
     "exceptions": {
+        "device_verification_required": {
+            "message": "Teasta\u00edonn f\u00edor\u00fa gl\u00e9is"
+        },
+        "invalid_auth": {
+            "message": "Dinti\u00fair neamhbhail\u00ed"
+        },
+        "setup_error": {
+            "message": "Earr\u00e1id le linn an tsocraithe"
+        },
         "vacuum_raw_get_positions_not_supported": {
             "message": "N\u00ed thaca\u00edtear le su\u00edomhanna na luchtair\u00ed agus an fheiste f\u00e9in a aisghabh\u00e1il"
         },

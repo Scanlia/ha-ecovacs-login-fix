@@ -1,8 +1,7 @@
 {
     "config": {
         "abort": {
-            "already_configured": "Paskyra jau sukonfig\u016bruota",
-            "reauth_successful": "Pakartotinis autentifikavimas buvo s\u0117kmingas"
+            "already_configured": "Paskyra jau sukonfig\u016bruota"
         },
         "error": {
             "cannot_connect": "Prisijungti nepavyko",
@@ -75,14 +74,29 @@
             "reset_lifespan_dust_bag": {
                 "name": "Dulki\u0173 mai\u0161elio naudojimo laiko atstatymas"
             },
+            "reset_lifespan_dust_bucket": {
+                "name": "Dulki\u0173 surinktuvo naudojimo laiko atstatymas"
+            },
+            "reset_lifespan_dust_case_heap": {
+                "name": "Dulki\u0173 surinktuvo filtro tarnavimo laiko atstatymas"
+            },
+            "reset_lifespan_dust_container_filter": {
+                "name": "Dulki\u0173 surinktuvo filtro tarnavimo laiko atstatymas"
+            },
             "reset_lifespan_filter": {
                 "name": "I\u0161 naujo nustatykite filtro tarnavimo laik\u0105"
             },
             "reset_lifespan_hand_filter": {
                 "name": "Rankinio filtro tarnavimo laiko atstatymas"
             },
+            "reset_lifespan_heavy_duty_cleaning_solution": {
+                "name": "Atkurti galingo valymo tirpalo naudojimo laik\u0105"
+            },
             "reset_lifespan_lens_brush": {
                 "name": "I\u0161 naujo nustatykite objektyvo \u0161epet\u0117lio tarnavimo laik\u0105"
+            },
+            "reset_lifespan_mop_washing_tray": {
+                "name": "Atstatyti \u0161luos\u010di\u0173 plovimo pad\u0117klo naudojimo laik\u0105"
             },
             "reset_lifespan_round_mop": {
                 "name": "I\u0161 naujo nustatykite apvalios \u0161luost\u0117s tarnavimo laik\u0105"
@@ -95,6 +109,9 @@
             },
             "reset_lifespan_station_filter": {
                 "name": "Atstatyti stoties filtro naudojimo laik\u0105"
+            },
+            "reset_lifespan_strainer": {
+                "name": "Atstatyti filtro tarnavimo laik\u0105"
             },
             "reset_lifespan_trimmer_brush": {
                 "name": "Atstatyti kra\u0161t\u0173 pjaustytuvo \u0161epet\u0117lio tarnavimo laik\u0105"
@@ -119,6 +136,9 @@
             },
             "station_action_empty_dustbin": {
                 "name": "Tu\u0161\u010dia \u0161iuk\u0161li\u0173 d\u0117\u017e\u0117"
+            },
+            "station_action_wash_mop": {
+                "name": "Plovimo \u0161luost\u0117"
             }
         },
         "event": {
@@ -147,6 +167,9 @@
             "cut_direction": {
                 "name": "Pjovimo kryptis"
             },
+            "mop_wash_interval": {
+                "name": "\u0160luost\u0117s plovimo intervalas"
+            },
             "volume": {
                 "name": "Apimtis"
             },
@@ -166,6 +189,13 @@
                     "min_15": "15 minu\u010di\u0173",
                     "min_25": "25 minut\u0117s",
                     "smart": "I\u0161manus"
+                }
+            },
+            "efficiency_mode": {
+                "name": "Efektyvumo re\u017eimas",
+                "state": {
+                    "energy_efficient_mode": "Energi\u0161kai efektyvus",
+                    "standard_mode": "Standartinis"
                 }
             },
             "water_amount": {
@@ -211,17 +241,32 @@
             "lifespan_dust_bag": {
                 "name": "Dulki\u0173 mai\u0161elio tarnavimo laikas"
             },
+            "lifespan_dust_bucket": {
+                "name": "Dulki\u0173 surinktuvo tarnavimo laikas"
+            },
+            "lifespan_dust_case_heap": {
+                "name": "Dulki\u0173 surinktuvo filtro tarnavimo laikas"
+            },
+            "lifespan_dust_container_filter": {
+                "name": "Dulki\u0173 konteinerio filtro tarnavimo laikas"
+            },
             "lifespan_filter": {
                 "name": "Filtro tarnavimo laikas"
             },
             "lifespan_hand_filter": {
                 "name": "Rankinio filtro tarnavimo laikas"
             },
+            "lifespan_heavy_duty_cleaning_solution": {
+                "name": "Intensyvaus valymo tirpalo tarnavimo laikas"
+            },
             "lifespan_lens_brush": {
                 "name": "Objektyvo \u0161epet\u0117lio tarnavimo laikas"
             },
             "lifespan_main_brush": {
                 "name": "Pagrindinio \u0161epe\u010dio tarnavimo laikas"
+            },
+            "lifespan_mop_washing_tray": {
+                "name": "\u0160luos\u010di\u0173 plovimo pad\u0117klo tarnavimo laikas"
             },
             "lifespan_round_mop": {
                 "name": "Apvalios \u0161luost\u0117s tarnavimo laikas"
@@ -231,6 +276,12 @@
             },
             "lifespan_side_brush": {
                 "name": "\u0160oninio \u0161epe\u010dio tarnavimo laikas"
+            },
+            "lifespan_station_filter": {
+                "name": "Stoties filtro tarnavimo laikas"
+            },
+            "lifespan_strainer": {
+                "name": "Filtravimo \u012ftaiso tarnavimo laikas"
             },
             "lifespan_trimmer_brush": {
                 "name": "Kra\u0161t\u0173 \u017eoliapjov\u0117s \u0161epe\u010dio tarnavimo laikas"
@@ -300,6 +351,9 @@
             "advanced_mode": {
                 "name": "I\u0161pl\u0117stinis re\u017eimas"
             },
+            "auto_empty": {
+                "name": "Automatinis i\u0161tu\u0161tinimas"
+            },
             "border_spin": {
                 "name": "Kra\u0161tin\u0117s sukimas"
             },
@@ -350,6 +404,15 @@
         }
     },
     "exceptions": {
+        "device_verification_required": {
+            "message": "Reikalingas \u012frenginio patvirtinimas"
+        },
+        "invalid_auth": {
+            "message": "Neteisingi prisijungimo duomenys"
+        },
+        "setup_error": {
+            "message": "Klaida s\u0105rankos metu"
+        },
         "vacuum_raw_get_positions_not_supported": {
             "message": "\u012ekrovikli\u0173 ir paties \u012frenginio pad\u0117ties nuskaitymas nepalaikomas"
         },

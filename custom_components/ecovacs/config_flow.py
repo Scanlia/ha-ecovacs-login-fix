@@ -1,6 +1,7 @@
 """Config flow for Ecovacs mqtt integration."""
 
 from collections.abc import Mapping
+from dataclasses import asdict
 from functools import partial
 import logging
 import ssl
@@ -18,7 +19,7 @@ from deebot_client.exceptions import (
 )
 from deebot_client.mqtt_client import MqttClient, create_mqtt_config
 from deebot_client.util import md5
-import voluptuous as vol
+import probatio
 
 from homeassistant.config_entries import SOURCE_REAUTH, ConfigFlow, ConfigFlowResult
 from homeassistant.const import (
@@ -34,6 +35,7 @@ from homeassistant.helpers.typing import VolDictType
 from homeassistant.util.ssl import get_default_no_verify_context
 
 from .const import (
+    CONF_ACCOUNT_CREDENTIALS,
     CONF_OVERRIDE_MQTT_URL,
     CONF_OVERRIDE_REST_URL,
     CONF_VERIFICATION_CODE,
@@ -41,7 +43,7 @@ from .const import (
     DOMAIN,
     InstanceMode,
 )
-from .login2 import install_login2
+from .deebot_patch.authentication import AccountAuthenticator
 from .util import get_client_device_id
 
 _LOGGER = logging.getLogger(__name__)
@@ -56,8 +58,8 @@ def _validate_url(
     if urlparse(value).scheme not in schema_list:
         return {field_name: f"invalid_url_schema_{field_name}"}
     try:
-        vol.Schema(vol.Url())(value)
-    except vol.Invalid:
+        probatio.Schema(probatio.Url())(value)
+    except probatio.Invalid:
         return {field_name: "invalid_url"}
     return {}
 
@@ -161,7 +163,7 @@ class EcovacsConfigFlow(ConfigFlow, domain=DOMAIN):
         self._input = user_input
         self_hosted = CONF_OVERRIDE_REST_URL in user_input
         self._device_id = get_client_device_id(self.hass, self_hosted, user_input)
-        self._authenticator = Authenticator(
+        self._authenticator = AccountAuthenticator(
             create_rest_config(
                 aiohttp_client.async_get_clientsession(self.hass),
                 device_id=self._device_id,
@@ -170,12 +172,8 @@ class EcovacsConfigFlow(ConfigFlow, domain=DOMAIN):
             ),
             user_input[CONF_USERNAME],
             md5(user_input[CONF_PASSWORD]),
+            password=None if self_hosted else user_input[CONF_PASSWORD],
         )
-        if not self_hosted:
-            install_login2(
-                self._authenticator._auth_client,  # noqa: SLF001
-                user_input[CONF_PASSWORD],
-            )
         return self._authenticator
 
     async def _async_teardown_authenticator(self) -> None:
@@ -212,6 +210,10 @@ class EcovacsConfigFlow(ConfigFlow, domain=DOMAIN):
     def _finish_flow(self) -> ConfigFlowResult:
         """Create or update the config entry."""
         self._input[CONF_DEVICE_ID] = self._device_id
+        if self._authenticator is not None and (
+            account := self._authenticator.account_credentials
+        ):
+            self._input[CONF_ACCOUNT_CREDENTIALS] = asdict(account)
         if self.source == SOURCE_REAUTH:
             return self.async_update_reload_and_abort(
                 self._get_reauth_entry(), data_updates=self._input
@@ -233,9 +235,9 @@ class EcovacsConfigFlow(ConfigFlow, domain=DOMAIN):
 
         return self.async_show_form(
             step_id="user",
-            data_schema=vol.Schema(
+            data_schema=probatio.Schema(
                 {
-                    vol.Required(
+                    probatio.Required(
                         CONF_MODE, default=InstanceMode.CLOUD
                     ): selector.SelectSelector(
                         selector.SelectSelectorConfig(
@@ -256,27 +258,29 @@ class EcovacsConfigFlow(ConfigFlow, domain=DOMAIN):
     ) -> ConfigFlowResult:
         """Show the authentication form."""
         schema: VolDictType = {
-            vol.Required(CONF_USERNAME): selector.TextSelector(
+            probatio.Required(CONF_USERNAME): selector.TextSelector(
                 selector.TextSelectorConfig(type=selector.TextSelectorType.TEXT)
             ),
-            vol.Required(CONF_PASSWORD): selector.TextSelector(
+            probatio.Required(probatio.Secret(CONF_PASSWORD)): selector.TextSelector(
                 selector.TextSelectorConfig(type=selector.TextSelectorType.PASSWORD)
             ),
-            vol.Required(CONF_COUNTRY): selector.CountrySelector(),
+            probatio.Required(CONF_COUNTRY): selector.CountrySelector(),
         }
         if self._mode == InstanceMode.SELF_HOSTED:
             schema.update(
                 {
-                    vol.Required(CONF_OVERRIDE_REST_URL): selector.TextSelector(
+                    probatio.Required(CONF_OVERRIDE_REST_URL): selector.TextSelector(
                         selector.TextSelectorConfig(type=selector.TextSelectorType.URL)
                     ),
-                    vol.Required(CONF_OVERRIDE_MQTT_URL): selector.TextSelector(
+                    probatio.Required(CONF_OVERRIDE_MQTT_URL): selector.TextSelector(
                         selector.TextSelectorConfig(type=selector.TextSelectorType.URL)
                     ),
                 }
             )
             if errors:
-                schema[vol.Optional(CONF_VERIFY_MQTT_CERTIFICATE, default=True)] = bool
+                schema[
+                    probatio.Optional(CONF_VERIFY_MQTT_CERTIFICATE, default=True)
+                ] = bool
 
         if not user_input:
             user_input = {
@@ -286,7 +290,7 @@ class EcovacsConfigFlow(ConfigFlow, domain=DOMAIN):
         return self.async_show_form(
             step_id="auth",
             data_schema=self.add_suggested_values_to_schema(
-                data_schema=vol.Schema(schema), suggested_values=user_input
+                data_schema=probatio.Schema(schema), suggested_values=user_input
             ),
             errors=errors,
             last_step=True,
@@ -356,9 +360,11 @@ class EcovacsConfigFlow(ConfigFlow, domain=DOMAIN):
         return self.async_show_form(
             step_id="device_verification",
             data_schema=self.add_suggested_values_to_schema(
-                data_schema=vol.Schema(
+                data_schema=probatio.Schema(
                     {
-                        vol.Required(CONF_VERIFICATION_CODE): selector.TextSelector(
+                        probatio.Required(
+                            CONF_VERIFICATION_CODE
+                        ): selector.TextSelector(
                             selector.TextSelectorConfig(
                                 type=selector.TextSelectorType.TEXT
                             )
@@ -367,7 +373,7 @@ class EcovacsConfigFlow(ConfigFlow, domain=DOMAIN):
                 ),
                 suggested_values=user_input,
             ),
-            description_placeholders={CONF_USERNAME: self._input[CONF_USERNAME]},
+            description_placeholders={"username": self._input[CONF_USERNAME]},
             errors=errors,
         )
 
@@ -380,9 +386,11 @@ class EcovacsConfigFlow(ConfigFlow, domain=DOMAIN):
         return self.async_show_form(
             step_id="reauth_confirm",
             data_schema=self.add_suggested_values_to_schema(
-                data_schema=vol.Schema(
+                data_schema=probatio.Schema(
                     {
-                        vol.Required(CONF_PASSWORD): selector.TextSelector(
+                        probatio.Required(
+                            probatio.Secret(CONF_PASSWORD)
+                        ): selector.TextSelector(
                             selector.TextSelectorConfig(
                                 type=selector.TextSelectorType.PASSWORD
                             )
@@ -391,7 +399,7 @@ class EcovacsConfigFlow(ConfigFlow, domain=DOMAIN):
                 ),
                 suggested_values=user_input,
             ),
-            description_placeholders={CONF_USERNAME: self._input[CONF_USERNAME]},
+            description_placeholders={"username": self._input[CONF_USERNAME]},
             errors=errors,
         )
 

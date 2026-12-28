@@ -24,9 +24,6 @@ Confirmed against the real servers on 2026-12-12 with an Italian account
 (gl-it-api): login2 answered HIGH_RISK, the code arrived, loginByRiskVerify
 answered the account pair, and the entry has renewed from that pair since.
 
-Taken from home-assistant/core#199055 (Apache-2.0). Local change: code 10102 is
-reported as a wrong password.
-
 China keeps the library's own login: the app's login2 there was not looked
 at, and its login endpoint is a different one already.
 """

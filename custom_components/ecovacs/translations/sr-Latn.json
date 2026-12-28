@@ -1,8 +1,7 @@
 {
     "config": {
         "abort": {
-            "already_configured": "Nalog je ve\u0107 pode\u0161en",
-            "reauth_successful": "Ponovna prijava je uspe\u0161na"
+            "already_configured": "Nalog je ve\u0107 pode\u0161en"
         },
         "error": {
             "cannot_connect": "Povezivanje nije uspelo",
@@ -16,7 +15,7 @@
         "step": {
             "auth": {
                 "data": {
-                    "country": "Dr\u017eava",
+                    "country": "Zemlja",
                     "override_mqtt_url": "MQTT URL",
                     "override_rest_url": "REST URL",
                     "password": "Lozinka",
@@ -75,14 +74,29 @@
             "reset_lifespan_dust_bag": {
                 "name": "Resetuj trajanje vre\u0107e za pra\u0161inu"
             },
+            "reset_lifespan_dust_bucket": {
+                "name": "Resetuj radni vek posude za pra\u0161inu"
+            },
+            "reset_lifespan_dust_case_heap": {
+                "name": "Resetuj radni vek filtera kutije za pra\u0161inu"
+            },
+            "reset_lifespan_dust_container_filter": {
+                "name": "Resetuj radni vek filtera posude za pra\u0161inu"
+            },
             "reset_lifespan_filter": {
                 "name": "Resetuj vek trajanja filtera"
             },
             "reset_lifespan_hand_filter": {
                 "name": "Resetuj trajanje ru\u010dnog filtera"
             },
+            "reset_lifespan_heavy_duty_cleaning_solution": {
+                "name": "Resetuj radni vek jakog sredstva za \u010di\u0161\u0107enje"
+            },
             "reset_lifespan_lens_brush": {
                 "name": "Resetuj vek trajanja \u010detkice za so\u010divo"
+            },
+            "reset_lifespan_mop_washing_tray": {
+                "name": "Resetuj radni vek posude za pranje krpe"
             },
             "reset_lifespan_round_mop": {
                 "name": "Resetuj vek trajanja okruglog mopa"
@@ -95,6 +109,9 @@
             },
             "reset_lifespan_station_filter": {
                 "name": "Resetujte \u017eivotni vek filtera stanice"
+            },
+            "reset_lifespan_strainer": {
+                "name": "Resetuj radni vek mre\u017eice"
             },
             "reset_lifespan_trimmer_brush": {
                 "name": "Resetuj \u017eivotni vek \u010detke trimera"
@@ -119,6 +136,9 @@
             },
             "station_action_empty_dustbin": {
                 "name": "Pra\u017enjenje posude"
+            },
+            "station_action_wash_mop": {
+                "name": "Pranje mopa"
             }
         },
         "event": {
@@ -147,6 +167,9 @@
             "cut_direction": {
                 "name": "Smer ko\u0161enja"
             },
+            "mop_wash_interval": {
+                "name": "Interval pranja mopa"
+            },
             "volume": {
                 "name": "Ja\u010dina zvuka"
             },
@@ -166,6 +189,13 @@
                     "min_15": "15 minuta",
                     "min_25": "25 minuta",
                     "smart": "Pametno"
+                }
+            },
+            "efficiency_mode": {
+                "name": "Re\u017eim efikasnosti",
+                "state": {
+                    "energy_efficient_mode": "Energetski efikasno",
+                    "standard_mode": "Standardno"
                 }
             },
             "water_amount": {
@@ -211,17 +241,32 @@
             "lifespan_dust_bag": {
                 "name": "Vek trajanja vrec\u0301ice za pra\u0161inu"
             },
+            "lifespan_dust_bucket": {
+                "name": "Radni vek posude za pra\u0161inu u bazi"
+            },
+            "lifespan_dust_case_heap": {
+                "name": "Radni vek filtera kutije za pra\u0161inu"
+            },
+            "lifespan_dust_container_filter": {
+                "name": "Radni vek filtera posude za pra\u0161inu"
+            },
             "lifespan_filter": {
                 "name": "Vek trajanja filtera"
             },
             "lifespan_hand_filter": {
                 "name": "Vek trajanja ru\u010dnog filtera"
             },
+            "lifespan_heavy_duty_cleaning_solution": {
+                "name": "Radni vek filtera posude za pra\u0161inu"
+            },
             "lifespan_lens_brush": {
                 "name": "Vek trajanja \u010detkice za so\u010divo"
             },
             "lifespan_main_brush": {
                 "name": "Vek trajanja glavne \u010detke"
+            },
+            "lifespan_mop_washing_tray": {
+                "name": "Radni vek posude za pranje krpe"
             },
             "lifespan_round_mop": {
                 "name": "Vek trajanja okruglog mopa"
@@ -231,6 +276,12 @@
             },
             "lifespan_side_brush": {
                 "name": "Vek trajanja bo\u010dne \u010detke"
+            },
+            "lifespan_station_filter": {
+                "name": "Radni vek filtera stanice"
+            },
+            "lifespan_strainer": {
+                "name": "Radni vek mre\u017eice"
             },
             "lifespan_trimmer_brush": {
                 "name": "\u017divotni vek \u010detke trimera za ivice"
@@ -300,6 +351,9 @@
             "advanced_mode": {
                 "name": "Napredni re\u017eim"
             },
+            "auto_empty": {
+                "name": "Automatsko pra\u017enjenje"
+            },
             "border_spin": {
                 "name": "Rotacija ivice"
             },
@@ -350,6 +404,15 @@
         }
     },
     "exceptions": {
+        "device_verification_required": {
+            "message": "Neophodna je verifikacija ure\u0111aja"
+        },
+        "invalid_auth": {
+            "message": "Neispravni kredencijali"
+        },
+        "setup_error": {
+            "message": "Gre\u0161ka tokom pode\u0161avanja"
+        },
         "vacuum_raw_get_positions_not_supported": {
             "message": "Preuzimanje lokacija punja\u010da i samog ure\u0111aja nije podr\u017eano"
         },

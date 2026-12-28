@@ -1,8 +1,7 @@
 {
     "config": {
         "abort": {
-            "already_configured": "Konto ist bereits konfiguriert",
-            "reauth_successful": "Die erneute Authentifizierung war erfolgreich"
+            "already_configured": "Konto ist bereits konfiguriert"
         },
         "error": {
             "cannot_connect": "Verbindung fehlgeschlagen",
@@ -75,14 +74,29 @@
             "reset_lifespan_dust_bag": {
                 "name": "Lebensdauer des Staubbeutels zur\u00fccksetzen"
             },
+            "reset_lifespan_dust_bucket": {
+                "name": "Lebensdauer des Staubbeh\u00e4lters zur\u00fccksetzen"
+            },
+            "reset_lifespan_dust_case_heap": {
+                "name": "Lebensdauer des Staubbeh\u00e4lterfilters zur\u00fccksetzen"
+            },
+            "reset_lifespan_dust_container_filter": {
+                "name": "Lebensdauer des Staubcontainerfilter zur\u00fccksetzen"
+            },
             "reset_lifespan_filter": {
                 "name": "Lebensdauer des Filters zur\u00fccksetzen"
             },
             "reset_lifespan_hand_filter": {
                 "name": "Lebensdauer des Handfilters zur\u00fccksetzen"
             },
+            "reset_lifespan_heavy_duty_cleaning_solution": {
+                "name": "Lebensdauer der Hochleistungsreinigungsl\u00f6sung zur\u00fccksetzen"
+            },
             "reset_lifespan_lens_brush": {
                 "name": "Lebensdauer der Objektivb\u00fcrste zur\u00fccksetzen"
+            },
+            "reset_lifespan_mop_washing_tray": {
+                "name": "Lebensdauer des Mopp-Wascheinsatzes zur\u00fccksetzen"
             },
             "reset_lifespan_round_mop": {
                 "name": "Lebensdauer des Rundwischers zur\u00fccksetzen"
@@ -95,6 +109,9 @@
             },
             "reset_lifespan_station_filter": {
                 "name": "Lebensdauer des Stationsfilters zur\u00fccksetzen"
+            },
+            "reset_lifespan_strainer": {
+                "name": "Lebensdauer des Siebs zur\u00fccksetzen"
             },
             "reset_lifespan_trimmer_brush": {
                 "name": "Lebensdauer der Kantentrimmerb\u00fcrste zur\u00fccksetzen"
@@ -119,6 +136,9 @@
             },
             "station_action_empty_dustbin": {
                 "name": "Staubbeh\u00e4lter entleeren"
+            },
+            "station_action_wash_mop": {
+                "name": "Mopp waschen"
             }
         },
         "event": {
@@ -147,6 +167,9 @@
             "cut_direction": {
                 "name": "Schnittrichtung"
             },
+            "mop_wash_interval": {
+                "name": "Moppw\u00e4sche-Intervall"
+            },
             "volume": {
                 "name": "Lautst\u00e4rke"
             },
@@ -166,6 +189,13 @@
                     "min_15": "15 Minuten",
                     "min_25": "25 Minuten",
                     "smart": "Smart"
+                }
+            },
+            "efficiency_mode": {
+                "name": "Effizienzmodus",
+                "state": {
+                    "energy_efficient_mode": "Energieeffizient",
+                    "standard_mode": "Standard"
                 }
             },
             "water_amount": {
@@ -211,17 +241,32 @@
             "lifespan_dust_bag": {
                 "name": "Lebensdauer des Staubbeutels"
             },
+            "lifespan_dust_bucket": {
+                "name": "Lebensdauer des Staubbeh\u00e4lters"
+            },
+            "lifespan_dust_case_heap": {
+                "name": "Lebensdauer des Staubbeh\u00e4lterfilters"
+            },
+            "lifespan_dust_container_filter": {
+                "name": "Lebensdauer des Staubcontainerfilters"
+            },
             "lifespan_filter": {
                 "name": "Lebensdauer des Filters"
             },
             "lifespan_hand_filter": {
                 "name": "Lebensdauer des Handfilters"
             },
+            "lifespan_heavy_duty_cleaning_solution": {
+                "name": "Lebensdauer der Hochleistungsreinigungsl\u00f6sung"
+            },
             "lifespan_lens_brush": {
                 "name": "Lebensdauer der Objektivb\u00fcrste"
             },
             "lifespan_main_brush": {
                 "name": "Lebensdauer der Hauptb\u00fcrste"
+            },
+            "lifespan_mop_washing_tray": {
+                "name": "Lebensdauer des Mopp-Wascheinsatzes"
             },
             "lifespan_round_mop": {
                 "name": "Lebensdauer des Rundwischers"
@@ -231,6 +276,12 @@
             },
             "lifespan_side_brush": {
                 "name": "Lebensdauer der Seitenb\u00fcrste"
+            },
+            "lifespan_station_filter": {
+                "name": "Lebensdauer des Stationsfilters"
+            },
+            "lifespan_strainer": {
+                "name": "Lebensdauer des Siebs"
             },
             "lifespan_trimmer_brush": {
                 "name": "Lebensdauer der Kantentrimmerb\u00fcrste"
@@ -300,6 +351,9 @@
             "advanced_mode": {
                 "name": "Erweiterter Modus"
             },
+            "auto_empty": {
+                "name": "Automatische Entleerung"
+            },
             "border_spin": {
                 "name": "Randdrehung"
             },
@@ -350,6 +404,15 @@
         }
     },
     "exceptions": {
+        "device_verification_required": {
+            "message": "Ger\u00e4teverifizierung erforderlich"
+        },
+        "invalid_auth": {
+            "message": "Ung\u00fcltige Anmeldedaten"
+        },
+        "setup_error": {
+            "message": "Fehler bei der Einrichtung"
+        },
         "vacuum_raw_get_positions_not_supported": {
             "message": "Das Abrufen der Positionen der Ladeger\u00e4te und des Ger\u00e4ts selbst wird nicht unterst\u00fctzt"
         },

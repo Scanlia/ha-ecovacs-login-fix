@@ -1,8 +1,7 @@
 {
     "config": {
         "abort": {
-            "already_configured": "\uacc4\uc815\uc774 \uc774\ubbf8 \uad6c\uc131\ub418\uc5c8\uc2b5\ub2c8\ub2e4",
-            "reauth_successful": "\uc7ac\uc778\uc99d\uc5d0 \uc131\uacf5\ud588\uc2b5\ub2c8\ub2e4"
+            "already_configured": "\uacc4\uc815\uc774 \uc774\ubbf8 \uad6c\uc131\ub418\uc5c8\uc2b5\ub2c8\ub2e4"
         },
         "error": {
             "cannot_connect": "\uc5f0\uacb0\ud558\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4",
@@ -75,14 +74,29 @@
             "reset_lifespan_dust_bag": {
                 "name": "\uba3c\uc9c0 \ubd09\ud22c \uc218\uba85 \uc7ac\uc124\uc815"
             },
+            "reset_lifespan_dust_bucket": {
+                "name": "\uba3c\uc9c0\ud1b5 \uc218\uba85 \ucd08\uae30\ud654"
+            },
+            "reset_lifespan_dust_case_heap": {
+                "name": "\uba3c\uc9c0\ud1b5 \ud544\ud130 \uc218\uba85 \ucd08\uae30\ud654"
+            },
+            "reset_lifespan_dust_container_filter": {
+                "name": "\uba3c\uc9c0 \uc218\uac70\ud1b5 \ud544\ud130 \uc218\uba85 \ucd08\uae30\ud654"
+            },
             "reset_lifespan_filter": {
                 "name": "\ud544\ud130 \uc218\uba85 \uc7ac\uc124\uc815"
             },
             "reset_lifespan_hand_filter": {
                 "name": "\ub9ac\uc14b \ud578\ub4dc \ud544\ud130 \uc218\uba85"
             },
+            "reset_lifespan_heavy_duty_cleaning_solution": {
+                "name": "\uac15\ub825 \uc138\uc815\uc561 \uc218\uba85 \ucd08\uae30\ud654"
+            },
             "reset_lifespan_lens_brush": {
                 "name": "\ub80c\uc988 \ube0c\ub7ec\uc2dc \uc218\uba85 \uc7ac\uc124\uc815"
+            },
+            "reset_lifespan_mop_washing_tray": {
+                "name": "\ubb3c\uac78\ub808 \uc138\ucc99 \ud2b8\ub808\uc774 \uc218\uba85 \ucd08\uae30\ud654"
             },
             "reset_lifespan_round_mop": {
                 "name": "\ub465\uadfc \uac78\ub808 \uc218\uba85 \uc7ac\uc124\uc815"
@@ -95,6 +109,9 @@
             },
             "reset_lifespan_station_filter": {
                 "name": "\ub9ac\uc14b \uc2a4\ud14c\uc774\uc158 \ud544\ud130 \uc218\uba85"
+            },
+            "reset_lifespan_strainer": {
+                "name": "\uac70\ub984\ub9dd \uc218\uba85 \ucd08\uae30\ud654"
             },
             "reset_lifespan_trimmer_brush": {
                 "name": "\uac00\uc7a5\uc790\ub9ac \ud2b8\ub9ac\uba38 \ube0c\ub7ec\uc2dc \uc218\uba85 \uc7ac\uc124\uc815"
@@ -119,6 +136,9 @@
             },
             "station_action_empty_dustbin": {
                 "name": "\uc4f0\ub808\uae30\ud1b5\uc744 \ube44\uc6b0\uc138\uc694"
+            },
+            "station_action_wash_mop": {
+                "name": "\ubb3c\uac78\ub808 \uc138\ucc99"
             }
         },
         "event": {
@@ -147,6 +167,9 @@
             "cut_direction": {
                 "name": "\uc808\ub2e8 \ubc29\ud5a5"
             },
+            "mop_wash_interval": {
+                "name": "\ubb3c\uac78\ub808 \uc138\ucc99 \uac04\uaca9"
+            },
             "volume": {
                 "name": "\uc74c\ub7c9"
             },
@@ -166,6 +189,13 @@
                     "min_15": "15\ubd84",
                     "min_25": "25\ubd84",
                     "smart": "\uc2a4\ub9c8\ud2b8"
+                }
+            },
+            "efficiency_mode": {
+                "name": "\ud6a8\uc728 \ubaa8\ub4dc",
+                "state": {
+                    "energy_efficient_mode": "\uc5d0\ub108\uc9c0 \uc808\uc57d",
+                    "standard_mode": "\ud45c\uc900"
                 }
             },
             "water_amount": {
@@ -211,17 +241,32 @@
             "lifespan_dust_bag": {
                 "name": "\uba3c\uc9c0 \ubd09\ud22c \uc218\uba85"
             },
+            "lifespan_dust_bucket": {
+                "name": "\uba3c\uc9c0\ud1b5 \ub0a8\uc740 \uc218\uba85"
+            },
+            "lifespan_dust_case_heap": {
+                "name": "\uba3c\uc9c0\ud1b5 \ud544\ud130 \ub0a8\uc740 \uc218\uba85"
+            },
+            "lifespan_dust_container_filter": {
+                "name": "\uba3c\uc9c0 \uc218\uac70\ud1b5 \ud544\ud130 \ub0a8\uc740 \uc218\uba85"
+            },
             "lifespan_filter": {
                 "name": "\ud544\ud130 \uc218\uba85"
             },
             "lifespan_hand_filter": {
                 "name": "\ud578\ub4dc\ud544\ud130 \uc218\uba85"
             },
+            "lifespan_heavy_duty_cleaning_solution": {
+                "name": "\uac15\ub825 \uc138\uc815\uc561 \ub0a8\uc740 \uc218\uba85"
+            },
             "lifespan_lens_brush": {
                 "name": "\ub80c\uc988 \ube0c\ub7ec\uc2dc \uc218\uba85"
             },
             "lifespan_main_brush": {
                 "name": "\uba54\uc778 \ube0c\ub7ec\uc2dc \uc218\uba85"
+            },
+            "lifespan_mop_washing_tray": {
+                "name": "\ubb3c\uac78\ub808 \uc138\ucc99 \ud2b8\ub808\uc774 \ub0a8\uc740 \uc218\uba85"
             },
             "lifespan_round_mop": {
                 "name": "\uc6d0\ud615 \uac78\ub808\uc758 \uc218\uba85"
@@ -231,6 +276,12 @@
             },
             "lifespan_side_brush": {
                 "name": "\uce21\uba74 \ube0c\ub7ec\uc2dc \uc218\uba85"
+            },
+            "lifespan_station_filter": {
+                "name": "\uc2a4\ud14c\uc774\uc158 \ud544\ud130 \ub0a8\uc740 \uc218\uba85"
+            },
+            "lifespan_strainer": {
+                "name": "\uac70\ub984\ub9dd \ub0a8\uc740 \uc218\uba85"
             },
             "lifespan_trimmer_brush": {
                 "name": "\uac00\uc7a5\uc790\ub9ac \ud2b8\ub9ac\uba38 \ube0c\ub7ec\uc2dc \uc218\uba85"
@@ -300,6 +351,9 @@
             "advanced_mode": {
                 "name": "\uace0\uae09 \ubaa8\ub4dc"
             },
+            "auto_empty": {
+                "name": "\uc790\ub3d9 \ube44\uc6c0"
+            },
             "border_spin": {
                 "name": "\ubcf4\ub354 \uc2a4\ud540"
             },
@@ -350,6 +404,15 @@
         }
     },
     "exceptions": {
+        "device_verification_required": {
+            "message": "\uae30\uae30 \uc778\uc99d \ud544\uc694"
+        },
+        "invalid_auth": {
+            "message": "\uc798\ubabb\ub41c \uc778\uc99d \uc815\ubcf4"
+        },
+        "setup_error": {
+            "message": "\uc124\uc815 \uc911 \uc624\ub958 \ubc1c\uc0dd"
+        },
         "vacuum_raw_get_positions_not_supported": {
             "message": "\ucda9\uc804\uae30\uc640 \uae30\uae30 \uc790\uccb4\uc758 \uc704\uce58 \uc815\ubcf4\ub97c \uac00\uc838\uc624\ub294 \uae30\ub2a5\uc740 \uc9c0\uc6d0\ub418\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4."
         },
